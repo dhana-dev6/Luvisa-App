@@ -8,4 +8,4 @@ firebase-admin
 Flask
 Flask-Cors
 nltk
-libsql_clien
+libsql_client
