@@ -1,0 +1,6 @@
+# Security Secrets
+.env
+serviceAccountKey.json
+
+# Local Database File
+aura.db

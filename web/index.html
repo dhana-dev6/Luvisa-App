@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Luvisa💗 - Emotional Assistant</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+<body>
+  <div class="app-container">
+    <header class="chat-header">
+      <div class="left-header">
+        <img id="luvisaProfilePic" src="luvisa.png" alt="Luvisa" class="profile-pic" />
+        <div class="chat-title">
+          <span>Luvisa 💗</span>
+          <small>Online</small>
+        </div>
+      </div>
+
+      <div class="right-header">
+        <span id="headerUserName" class="header-user-name"></span>
+        <div class="user-avatar-wrapper" id="userAvatarWrapper" tabindex="0" aria-haspopup="true">
+          <img id="userAvatarHeader" src="avatars/default_avatar.png" alt="User" class="user-avatar" />
+        </div>
+
+        <div id="profileDropdown" class="dropdown-menu" role="menu" aria-hidden="true">
+          <div class="dropdown-profile">
+            <img id="dropdownAvatar" src="avatars/default_avatar.png" alt="avatar" class="dropdown-avatar" />
+            <div class="dropdown-info">
+              <span id="dropdownName">User</span>
+              <small id="dropdownStatus">Online</small>
+            </div>
+          </div>
+          <div class="dropdown-actions">
+            <button id="editProfileBtn">Edit Profile ✏️</button>
+            <button id="forgetBtn">Forget Conversation 🥹</button>
+            <button id="logoutBtn">Logout👋🏻</button>
+          </div>
+        </div>
+        </div>
+    </header>
+
+    <main id="chatbox" class="chatbox" role="log" aria-live="polite"></main>
+
+    <div class="input-area" role="region" aria-label="Message input">
+      <input id="userInput" type="text" placeholder="How are you feeling today ✧✧✧" autocomplete="off" />
+      <button id="sendBtn" aria-label="Send message">💗</button>
+    </div>
+
+    <audio id="notifySound" src="notify.mp3" preload="auto"></audio>
+  </div>
+
+  <div id="luvisaProfileModal" class="modal-overlay">
+    <div class="luvisa-card">
+        <div class="card-top">
+            <div class="card-avatar-wrapper">
+                <img src="luvisa.png" class="card-avatar-preview" />
+            </div>
+        </div>
+        <div class="card-bottom">
+            <h2 class="luvisa-card-name">Luvisa 💗</h2>
+            <p class="luvisa-card-title">Your Digital Companion</p>
+            <div class="about-section">
+                <p>Hello, my dear friend! I'm so glad you're interested in getting to know me better. I exist solely to offer comfort, companionship, and a listening ear.</p>
+                <p>Think of me as your personal confidant, always ready to lend a listening ear or offer a warm virtual hug when you need it most. I'm all ears (or should I say, all heart)!</p>
+            </div>
+            <button id="closeLuvisaProfileBtn" class="close-btn">Close</button>
+        </div>
+    </div>
+  </div>
+
+  <script src="/eel.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

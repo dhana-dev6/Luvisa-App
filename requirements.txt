@@ -1,0 +1,11 @@
+bcrypt
+pygame
+emoji
+python-dotenv
+text2emotion
+groq
+firebase-admin
+Flask
+Flask-Cors
+nltk
+libsql_clien

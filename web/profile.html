@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Luvisa Friend ID</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="profile.css" />
+</head>
+<body>
+    <div class="card-container">
+        <div class="id-card">
+            <div class="card-top">
+                <div class="card-top-header">
+                    <img src="luvisa.png" class="luvisa-logo-small">
+                    <span>Luvisa Friend ID</span>
+                </div>
+            </div>
+
+            <div class="avatar-wrapper">
+                <img id="avatarPreview" src="avatars/default_avatar.png" class="avatar-preview" />
+                <div class="avatar-overlay">
+                    <i class='bx bxs-camera'></i>
+                </div>
+            </div>
+            <input type="file" id="avatarInput" accept="image/*" style="display: none;" />
+
+            <div class="card-bottom">
+                <div class="user-details">
+                    <input id="displayName" class="card-name" placeholder="Your Name" />
+                    <textarea id="statusMessage" class="card-status" placeholder="Your Status"></textarea>
+                </div>
+
+                <div class="info-grid">
+                    <span>FRIENDSHIP EST.</span>
+                    <span>2025</span>
+
+                    <span>ID CODE</span>
+                    <span id="idCode"></span> <span>TEAM</span>
+                    <span>Luvisa's Circle</span>
+                </div>
+                <div class="barcode"></div>
+            </div>
+        </div>
+
+        <p id="saveMsg" class="save-message"></p>
+        <div class="button-group">
+            <button id="saveProfile" class="primary-btn"><span>Save Changes</span></button>
+            <button id="backBtn" class="secondary-btn">Back to Chat</button>
+        </div>
+    </div>
+
+<script src="/eel.js"></script>
+<script>
+const email = localStorage.getItem('luvisa_user');
+if (!email) { window.location.href = 'login.html'; }
+
+const avatarInput = document.getElementById('avatarInput');
+const avatarPreview = document.getElementById('avatarPreview');
+const avatarWrapper = document.querySelector('.avatar-wrapper');
+const idCodeEl = document.getElementById('idCode');
+
+// --- THIS IS THE NEW ID CODE GENERATOR ---
+// It creates a more realistic-looking ID with random numbers
+idCodeEl.textContent = 'LUV-' + Math.floor(100000 + Math.random() * 900000);
+
+avatarWrapper.addEventListener('click', () => { avatarInput.click(); });
+
+avatarInput.addEventListener('change', () => {
+    const file = avatarInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => { avatarPreview.src = e.target.result; };
+    reader.readAsDataURL(file);
+});
+
+async function loadProfile() {
+    const p = await eel.get_user_profile(email)();
+    if (!p) return;
+    document.getElementById('displayName').value = p.display_name || email.split('@')[0];
+    document.getElementById('statusMessage').value = p.status || '';
+    avatarPreview.src = p.avatar || 'avatars/default_avatar.png';
+}
+loadProfile();
+
+document.getElementById('saveProfile').addEventListener('click', async () => {
+    const btn = document.getElementById('saveProfile');
+    const dn = document.getElementById('displayName').value.trim();
+    const status = document.getElementById('statusMessage').value.trim();
+    const avatar = avatarPreview.src;
+
+    btn.classList.add('loading');
+    btn.disabled = true;
+
+    const res = await eel.update_profile_with_avatar(email, dn || email.split('@')[0], status, avatar)();
+    
+    btn.classList.remove('loading');
+    btn.disabled = false;
+
+    const saveMsg = document.getElementById('saveMsg');
+    saveMsg.textContent = res;
+    saveMsg.className = res.toLowerCase().includes('success') ? 'save-message success' : 'save-message error';
+});
+
+document.getElementById('backBtn').addEventListener('click', () => {
+    window.location.href = 'index.html';
+});
+</script>
+</body>
+</html>
